@@ -1,0 +1,93 @@
+---
+config:
+  layout: elk
+  theme: "neutral"
+---
+
+flowchart LR
+  Types ==> Primitives 
+
+  Types ==> Non-primitives
+  
+  Primitives ==> null 
+  Primitives ==> string 
+  Primitives ==> undefined 
+  Primitives ==> number 
+  Primitives ==> symbol
+  Primitives ==> bigint 
+  Primitives ==> boolean 
+  
+  Non-primitives ==> object 
+  
+  object --> array & function 
+  
+  null --typeof---> object
+  array --typeof---> object
+  function --typeof---> function
+
+  array --> ArrayIsArray["Array.isArray()"]
+  
+  number --> NaN 
+  number --> -0
+  
+  NaN --> NumberIsNaN["Number.IsNaN()"]
+  NaN --> isNaN["isNaN()"]
+  
+  isNaN --> Coercion
+  
+  undefined --> undefined2["undefined"] 
+  undefined --> undeclared 
+  undefined --> uninitialized
+  
+  uninitialized --> TDZ
+  
+  -0 & NaN --> ObjectIs["Object.is()"]
+  
+  Coercion --> Boxing["`Boxing<br> *Non-primitive Counterpart*`"] 
+  Coercion --> AbstractOperations["Abstract Operations"]
+  
+  AbstractOperations --> ToPrimitive 
+  AbstractOperations --> ToString 
+  AbstractOperations --> ToNumber 
+  AbstractOperations --> ToBoolean 
+
+  ToBoolean --> LookupTable["`Lookup Table<br> *Falsy vs Truthy*`"]
+
+  Coercion --> Implicit
+  Coercion --> Explicit
+
+  Implicit --> TemplateStrings["Template Strings"]
+  Implicit --> Conditionals
+  Implicit --> Operators
+  Implicit --> Equality["`Equality <br>*Both check types*`"]
+
+  Equality --> DoubleEquals["`==<br>*- Coercion if types differ<br>- Prefer over Triple Equals*`"]
+  Equality --> TripleEquals["`===`"]
+   
+  Operators --> Sum["`Sum<br> Prefers Strings<br> *at least one string*`"]
+  Operators --> Minus["`Minus<br>Prefers Numbers<br> *at least one number*`"]
+  Operators --> Unary
+
+  Explicit --> String
+  Explicit --> Number
+  Explicit --> Boolean
+  
+  ToPrimitive --> hint["`hint<br> *number || string*`"]
+  
+  hint --> valueOf
+  hint --> toS["toString"]
+
+  valueOf --Non-primitives, return this--- toS
+  
+  ToString --> ToPrimitive
+  ToNumber --> ToPrimitive
+
+  toS --> obj["`{} = [Object object]`"]
+  toS --> 42["`[] = '' ''`"]
+  
+  
+  
+  
+  
+   
+  

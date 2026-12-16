@@ -1,0 +1,18 @@
+{
+  "plugins": ["prettier-plugin-tailwindcss", "prettier-plugin-organize-imports"],
+  "proseWrap": "always",
+  "printWidth": 140,
+
+  "tabWidth": 2,
+  "useTabs": false,
+  "overrides": [
+    {
+      "files": "*.md",
+      "options": {
+        "proseWrap": "always",
+        "printWidth": 80,
+        "embeddedLanguageFormatting": "auto"
+      }
+    }
+  ]
+}

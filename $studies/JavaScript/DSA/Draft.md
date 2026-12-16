@@ -1,0 +1,4 @@
+- BigO time
+- constants are dropped
+- growth is related to the input
+- consider the worst case
