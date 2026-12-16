@@ -9,4 +9,4 @@ not provide documentation, setup guidance, or technical support for external use
 
 - Source code in this repository is licensed under the MIT License.
 
-- Written content in `writing/` is licensed under CC BY-NC-ND 4.0.
+- Written content in `public/writing/` is licensed under CC BY-NC-ND 4.0.
